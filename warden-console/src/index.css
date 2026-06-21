@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #0a0f16;
+  color: #e2e8f0;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom scrollbar for terminal vibe */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0f16; 
+}
+::-webkit-scrollbar-thumb {
+  background: #00f0ff40; 
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff; 
+}
