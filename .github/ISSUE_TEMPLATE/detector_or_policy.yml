@@ -1,0 +1,39 @@
+name: 🛡️ New detector or policy pack
+description: Propose a detector or a policy pack for a tool/ecosystem
+title: "[pack]: "
+labels: ["detector", "policy-pack", "good first issue"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution type
+      options: ["Detector", "Policy pack", "Both"]
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target tool / ecosystem
+      placeholder: "e.g. GitHub, Stripe, internal payments API"
+    validations:
+      required: true
+  - type: textarea
+    id: threat
+    attributes:
+      label: Threat model
+      description: What risk does this address? What does a bad call look like?
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Draft rules / patterns
+      description: Sketch the policy YAML or the detector logic.
+      render: yaml
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Checklist
+      options:
+        - label: I'll include test fixtures (true-positive and false-positive cases)
+        - label: I've read CONTRIBUTING.md

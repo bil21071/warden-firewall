@@ -1,0 +1,39 @@
+# Warden — local stack
+#   docker compose up
+#
+# Brings up the firewall API plus the datastore (audit log) and cache
+# (rate limiting / state). The operator console ships in a later stage.
+
+services:
+  warden:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      WARDEN_POLICY: /app/policies/default.yaml
+      WARDEN_MODE: shadow            # shadow | enforce
+      DATABASE_URL: postgresql://warden:warden@db:5432/warden
+      REDIS_URL: redis://cache:6379/0
+    volumes:
+      - ./policies:/app/policies:ro  # edit policy on the host, reload the service
+    depends_on:
+      - db
+      - cache
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: warden
+      POSTGRES_PASSWORD: warden
+      POSTGRES_DB: warden
+    volumes:
+      - warden_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  warden_pgdata:

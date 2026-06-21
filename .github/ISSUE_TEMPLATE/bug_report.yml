@@ -1,0 +1,46 @@
+name: 🐛 Bug report
+description: Something isn't working as expected
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug.
+        ⚠️ **Found a security vulnerability?** Do not file it here — see [SECURITY.md](../blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, config, or a code snippet that triggers the issue.
+      placeholder: |
+        1. policy.yaml contains ...
+        2. POST /v1/decide with ...
+        3. Expected ALLOW, got BLOCK
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Warden version / commit
+    validations:
+      required: true
+  - type: dropdown
+    id: integration
+    attributes:
+      label: Integration
+      options: ["SDK wrapper", "MCP gateway", "HTTP proxy", "CLI", "Other / not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or decision output
+      render: shell

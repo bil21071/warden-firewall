@@ -1,0 +1,39 @@
+# Warden default policy
+# Declarative, reviewable, version-controlled. Edit and reload — or use:
+#   warden policy add --tool <name> --action <allow|block|review>
+
+default_action: review        # unknown tools are held for a human, not allowed
+
+# Named lists you can reference from constraints, e.g. "account in approved_accounts"
+lists:
+  approved_accounts:
+    - acct_88
+    - acct_90
+
+tools:
+  search_web:
+    action: allow
+    scan_output: true         # filter tool results for leaked data
+
+  query_database:
+    action: allow
+    constraints:
+      - read_only == true
+    rate_limit: 30/min
+
+  read_file:
+    action: allow
+
+  transfer_funds:
+    action: review            # always needs human approval
+    constraints:
+      - amount <= 1000
+      - account in approved_accounts
+
+  delete_records:
+    action: block             # not permitted for this agent
+
+# Data-egress controls — turn PII/secret detections into hard blocks
+egress:
+  block_pii: true
+  block_secrets: true

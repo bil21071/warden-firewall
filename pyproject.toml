@@ -1,0 +1,40 @@
+[project]
+name = "warden-firewall"
+version = "0.1.0"
+description = "The open-source Agent Firewall — validate, monitor and govern every AI tool call."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Warden contributors" }]
+keywords = ["ai", "agents", "security", "firewall", "llm", "guardrails", "mcp"]
+
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4", "httpx>=0.27"]
+
+[project.scripts]
+warden = "warden.cli:main"
+
+[project.urls]
+Homepage = "https://warden.dev"
+Repository = "https://github.com/warden-firewall/warden"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["warden*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
