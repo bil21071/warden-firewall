@@ -49,7 +49,12 @@ docker compose up
 warden policy add --tool transfer_funds --action review
 warden policy add --tool delete_records --action block
 
-# 3. point your agent at the gateway and watch the decision stream
+# 3. run the console frontend (optional, in a second terminal)
+cd ../warden-console
+npm install
+npm run dev
+
+# 4. point your agent at the gateway and watch the decision stream
 #    ✓ warden listening · shadow mode · 0 calls bypassed
 ```
 
